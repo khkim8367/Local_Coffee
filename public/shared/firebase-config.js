@@ -10,13 +10,15 @@
   'use strict';
 
   const FIREBASE_CONFIG = {
-    apiKey: 'YOUR_FIREBASE_API_KEY',
-    authDomain: 'your-project-id.firebaseapp.com',
-    projectId: 'your-project-id',
-    storageBucket: 'your-project-id.appspot.com',
-    messagingSenderId: '000000000000',
-    appId: '1:000000000000:web:0000000000000000',
+    apiKey: "AIzaSyAnJS5hXK8yKIV03FWuarZc9xWjnX0_R7c",
+    authDomain: "localcoffee-81286.firebaseapp.com",
+    projectId: "localcoffee-81286",
+    storageBucket: "localcoffee-81286.firebasestorage.app",
+    messagingSenderId: "1038944285868",
+    appId: "1:1038944285868:web:2bbced45b168dcb03f9b09"
   };
+
+
 
   function isConfigured() {
     return (
