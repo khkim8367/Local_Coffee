@@ -1,0 +1,26 @@
+# 의존성 및 빌드 산출물
+node_modules/
+dist/
+build/
+
+# 환경변수 및 비밀키 (예시 파일 제외)
+.env
+.env.*
+!.env.example
+
+# Firebase / Google Drive 서비스 계정 및 인증 파일
+*serviceAccount*.json
+*firebase-adminsdk*.json
+credentials*.json
+token*.json
+*.pem
+*.key
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# OS 및 에디터 임시 파일
+.DS_Store
+Thumbs.db
+*.log

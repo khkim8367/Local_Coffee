@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5EDE3"/>
+      <stop offset="100%" stop-color="#DFC8AE"/>
+    </linearGradient>
+    <linearGradient id="espresso" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6E4427"/>
+      <stop offset="100%" stop-color="#3B2110"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#bg)"/>
+  <ellipse cx="240" cy="306" rx="78" ry="16" fill="#CEB599"/>
+  <path d="M180 120 L195 292 Q240 302 285 292 L300 120 Z" fill="#FFFFFF" fill-opacity="0.55" stroke="#D2BFA9" stroke-width="3"/>
+  <path d="M186 185 L196 286 Q240 296 284 286 L294 185 Z" fill="url(#espresso)"/>
+  <path d="M181 128 L186 188 Q240 198 294 188 L299 128 Z" fill="#FFFDF7"/>
+  <path d="M180 128 Q210 105 240 112 Q270 105 300 128 Q270 140 240 135 Q210 140 180 128 Z" fill="#FFF8EC"/>
+  <circle cx="232" cy="116" r="2.5" fill="#7A4E2D"/>
+  <circle cx="248" cy="119" r="2" fill="#7A4E2D"/>
+  <circle cx="240" cy="110" r="2" fill="#7A4E2D"/>
+</svg>

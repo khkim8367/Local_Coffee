@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF6EE"/>
+      <stop offset="100%" stop-color="#E6D2BC"/>
+    </linearGradient>
+    <linearGradient id="latte" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D7B28E"/>
+      <stop offset="100%" stop-color="#B88B61"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#bg)"/>
+  <ellipse cx="240" cy="296" rx="115" ry="22" fill="#D5C0A7"/>
+  <ellipse cx="240" cy="286" rx="95" ry="18" fill="#FAF6F0" stroke="#DFCBB5" stroke-width="3"/>
+  <path d="M160 135 Q160 278 240 282 Q320 278 320 135 Z" fill="#FAF6F0" stroke="#DFCBB5" stroke-width="3"/>
+  <path d="M320 160 C360 160 360 220 316 224" fill="none" stroke="#FAF6F0" stroke-width="14" stroke-linecap="round"/>
+  <ellipse cx="240" cy="135" rx="80" ry="20" fill="#FAF6F0" stroke="#DFCBB5" stroke-width="3"/>
+  <ellipse cx="240" cy="137" rx="70" ry="16" fill="url(#latte)"/>
+  <path d="M240 147 C225 135 215 125 228 122 C236 120 240 128 240 128 C240 128 244 120 252 122 C265 125 255 135 240 147 Z" fill="#FFFDF9"/>
+</svg>

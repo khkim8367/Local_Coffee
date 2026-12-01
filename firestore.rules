@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isStaffOrAdmin(storeId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.storeId == storeId &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'staff'];
+    }
+
+    function isCustomerSession(storeId, sessionId) {
+      return isSignedIn() &&
+        request.auth.token.storeId == storeId &&
+        request.auth.token.sessionId == sessionId;
+    }
+
+    // 기본 거부 원칙: 명시되지 않은 모든 읽기/쓰기 차단
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /menus/{menuId} {
+      allow read: if isSignedIn();
+      allow write: if false; // 서버 API(Cloud Functions)를 통해서만 변경
+    }
+
+    match /categories/{catId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /orders/{orderId} {
+      allow read: if isStaffOrAdmin(resource.data.storeId) ||
+        isCustomerSession(resource.data.storeId, resource.data.sessionId);
+      allow write: if false; // 주문·결제·상태 변경은 검증된 서버 API 전용
+    }
+
+    match /orderItems/{itemId} {
+      allow read: if isStaffOrAdmin(resource.data.storeId);
+      allow write: if false;
+    }
+  }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <title>OUR TABLE — 우리동네 카페 테이블 주문</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 상단 고정 헤더 -->
+    <header class="top-header">
+      <div class="header-left">
+        <button id="btn-back-header" class="btn-back-header hidden" type="button" aria-label="뒤로 가기">
+          <span aria-hidden="true">←</span> 뒤로
+        </button>
+        <div class="brand-wrap">
+          <span class="brand-title">OUR TABLE</span>
+          <span id="mode-badge" class="mode-badge">미리보기 모드</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <span id="table-badge" class="table-badge">테이블 확인 중</span>
+      </div>
+
+      <div class="header-right">
+        <button id="btn-order-status" class="btn-header-status" type="button">
+          <span aria-hidden="true">📋</span>
+          <span>주문 현황</span>
+          <span id="order-count-badge" class="count-pill hidden">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 연결/오류 배너 -->
+    <div id="global-alert" class="global-alert hidden" role="alert"></div>
+
+    <!-- 메인 뷰 컨테이너 -->
+    <main id="main-view" class="main-view"></main>
+
+    <!-- A01 하단 고정 장바구니 바 -->
+    <footer id="cart-bar" class="cart-bar hidden">
+      <div class="cart-bar-info">
+        <span class="cart-bar-icon" aria-hidden="true">🛒</span>
+        <span id="cart-summary-text" class="cart-summary-text">장바구니가 비어 있습니다</span>
+      </div>
+      <button id="btn-go-confirm" class="btn-primary btn-cart-confirm" type="button" disabled>
+        주문 확인 →
+      </button>
+    </footer>
+  </div>
+
+  <!-- 공통 스크립트 (Firebase 설정 -> 상수 -> API -> 손님 앱) -->
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/firebase-config.js"></script>
+  <script src="../shared/api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
